@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Text Tools</title>
+  </head>
+  <body>
+    {% load texttools %}
+    <h1>Text List</h1>
+    <p>Total texts: {# اینجا تعداد کل متن ها را نمایش دهید #}</p>
+    <p>Total texts: {% total_texts %}</p>
+
+    {% for text in texts %}
+    <hr />
+    <h2>{{ text.title }}</h2>
+
+    <p>{{ text.content|truncate_chars:100 }}</p>
+
+    <p>Word count: {{ text.content|word_count }}</p>
+    <p>{{ text.content|replace_word:"django|python" }}</p>
+    {{ text.content|capitalize_words }}
+    {% empty %}
+    <p>No text has been registered.</p>
+    {% endfor %}
+    <hr />
+
+    {% latest_texts %}
+
+  </body>
+</html>

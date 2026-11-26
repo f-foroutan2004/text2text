@@ -1,0 +1,10 @@
+<h3>Latest 3 Texts</h3>
+
+{% for text in latest_texts %}
+    <div>
+        <h4>{{ text.title }}</h4>
+        <p>{{ text.content }}</p>
+    </div>
+{% empty %}
+    <p>No text has been registered.</p>
+{% endfor %}
